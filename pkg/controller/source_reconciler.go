@@ -234,8 +234,9 @@ func (r *SourceReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctr
 			return ctrl.Result{}, addFinalizerErr
 		}
 		logger.Info("finalizer added")
-		// Requeue to continue with reconciliation after finalizer is added
-		return ctrl.Result{Requeue: true}, nil
+		// Continue with reconciliation once the finalizer update has landed.
+		// Result.Requeue is deprecated; RequeueAfter is the supported form.
+		return ctrl.Result{RequeueAfter: time.Second}, nil
 	}
 
 	// Get target namespaces (nsInfo is reused for orphan cleanup below so a
