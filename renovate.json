@@ -1,0 +1,19 @@
+{
+  "packageRules": [
+    {
+      "description": "k8s.io v0.38.0 needs structured-merge-diff/v7, but controller-runtime v0.25.3 (latest) still builds against v6; the fake test client fails to compile. Lift the cap when controller-runtime releases v0.38 support.",
+      "matchDatasources": ["go"],
+      "matchPackageNames": [
+        "k8s.io/api",
+        "k8s.io/apimachinery",
+        "k8s.io/client-go",
+        "k8s.io/apiextensions-apiserver",
+        "k8s.io/apiserver",
+        "k8s.io/component-base",
+        "k8s.io/streaming",
+        "k8s.io/apiextensions-api"
+      ],
+      "allowedVersions": "<0.38.0"
+    }
+  ]
+}
